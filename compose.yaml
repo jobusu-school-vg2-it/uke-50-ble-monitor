@@ -16,8 +16,13 @@ services:
       db:
         condition: service_healthy
 
+    # Mount DBus socket to allow for bluetooth
     volumes:
       - /var/run/dbus:/var/run/dbus
+
+    # Disable AppArmor to allow DBus communication   
+    security_opt:
+      - apparmor=unconfined
 
   db:
     image: mysql:latest
