@@ -1,3 +1,3 @@
-CREATE DATABASE IF NOT EXISTS 'ble_monitor';
+CREATE DATABASE IF NOT EXISTS `ble_monitor` DEFAULT CHARACTER SET utf8mb4;
 
-USE 'ble_monitor';
+USE `ble_monitor`;
