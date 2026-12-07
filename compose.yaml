@@ -1,0 +1,46 @@
+name: ble-monitor
+services:
+  collector:
+    build: .
+    container-name: ble-monitor-collector
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      DB_HOST: db
+      DB_PORT: ${DB_PORT:-3306}
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    volumes:
+      - /var/run/dbus:/var/run/dbus
+
+  db:
+    image: mysql:latest
+    container-name: ble-monitor-db
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    ports:
+      - "${DB_HOST_PORT:-3307}:${DB_PORT:-3306}"
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  mysql_data:
