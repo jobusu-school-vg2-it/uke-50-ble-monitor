@@ -2,7 +2,7 @@ name: ble-monitor
 services:
   collector:
     build: .
-    container-name: ble-monitor-collector
+    container_name: ble-monitor-collector
     restart: unless-stopped
 
     env_file:
@@ -21,7 +21,7 @@ services:
 
   db:
     image: mysql:latest
-    container-name: ble-monitor-db
+    container_name: ble-monitor-db
     restart: unless-stopped
 
     environment:
