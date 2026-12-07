@@ -1,7 +1,7 @@
 name: ble-monitor
 services:
   collector:
-    build: .
+    build: collector
     container_name: ble-monitor-collector
     restart: unless-stopped
 
