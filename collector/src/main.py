@@ -1,11 +1,8 @@
 import asyncio
-from bleak import BleakScanner
+from ble_scanner import discover, add_observations_to_db
 
 async def main():
-    def on_detect(device, adv):
-        print(f"{device.address}  RSSI={adv.rssi}  name={adv.local_name}")
-
-    async with BleakScanner(detection_callback=on_detect):
-        await asyncio.sleep(10)
+    ble_observations = await discover(timeout=15)
+    add_observations_to_db(ble_observations)
 
 asyncio.run(main())
