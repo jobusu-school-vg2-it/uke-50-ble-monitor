@@ -1,6 +1,5 @@
 from bleak import BleakScanner
 import json
-from datetime import datetime
 from bleak.backends.device import BLEDevice
 from bleak.backends.scanner import AdvertisementData
 from custom_types import Observation
@@ -60,7 +59,7 @@ def add_observations_to_db(observations: list[Observation]) -> int:
             device_data,
             advertisement_data
         )
-        VALUES (%s, %s, %s, %s, %s)
+        VALUES (NOW(), %s, %s, %s, %s)
     """
 
     rows = []
@@ -69,7 +68,6 @@ def add_observations_to_db(observations: list[Observation]) -> int:
         json_advertisement_data = advertisment_data_to_json(observation["advertisement_data"])
 
         rows.append((
-            datetime.now(),
             observation["address"],
             observation["rssi"],
             json_device_data,
