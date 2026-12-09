@@ -5,6 +5,7 @@ from pathlib import Path
 import mysql.connector
 from dotenv import load_dotenv
 from mysql.connector import Error
+from mysql.connector.cursor import MySQLCursorDict
  
 # Load .env from the same folder as this file, so it works no matter
 # which directory the calling script is run from.
@@ -44,7 +45,7 @@ def _connection():
         conn.close()
  
  
-def execute(sql, params=None):
+def execute(sql: str, params: list):
     """
     Run a single SQL statement.
  
@@ -54,7 +55,7 @@ def execute(sql, params=None):
         - rowcount        for everything else (UPDATE, DELETE, ...)
     """
     with _connection() as conn:
-        cursor = conn.cursor(dictionary=True)
+        cursor: MySQLCursorDict = conn.cursor(dictionary=True) # type: ignore[assignment]
         try:
             cursor.execute(sql, params)
  
