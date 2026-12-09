@@ -4,6 +4,7 @@ from datetime import datetime
 from bleak.backends.device import BLEDevice
 from bleak.backends.scanner import AdvertisementData
 from custom_types import Observation
+from db import executemany
 
 async def discover(timeout=10.0) -> list[Observation]:
     raw_observations = await BleakScanner.discover(
