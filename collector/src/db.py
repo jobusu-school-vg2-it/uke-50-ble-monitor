@@ -75,7 +75,7 @@ def execute(sql, params=None):
             cursor.close()
  
  
-def executemany(sql: str, rows):
+def executemany(sql: str, rows) -> int:
     """
     Run the same statement for many rows of parameters. All rows are committed together; if one
     fails, none are saved.
