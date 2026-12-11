@@ -15,13 +15,13 @@ export const variables = defineEnvVars({
     },
 
     DB_HOST: {
-        schema: z.string().default('localhost')
+        schema: z.string().default('db')
     },
 
     DB_PORT: {
         schema: z
             .string()
-            .default('3307')
+            .default('3306')
             .transform(Number)
             .pipe(z.number().int().positive()),
     },
@@ -35,6 +35,6 @@ export const variables = defineEnvVars({
     },
 
     DB_NAME: {
-        schema: z.string().default('world_x')
+        schema: z.string()
     },
 });
