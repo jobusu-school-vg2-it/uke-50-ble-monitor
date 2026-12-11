@@ -12,5 +12,5 @@ export function timeToString(date: Date): string {
 
 // TEMP
 export function hoursUtcToCet(date: Date): number {
-    return (date.getUTCHours() + 2) % 24;
+    return (date.getUTCHours() + 1) % 24;
 }
