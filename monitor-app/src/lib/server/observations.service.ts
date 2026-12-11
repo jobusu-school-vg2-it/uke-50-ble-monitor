@@ -6,6 +6,10 @@ interface TimeBucketRow extends RowDataPacket {
     deviceCount: number;
 }
 
+interface UniqueDeviceCountRow extends RowDataPacket {
+    uniqueDeviceCount: number;
+}
+
 export async function getTimeBuckets(bucketLimit: number = 12): Promise<TimeBucketRow[]> {
     const sql = `
         SELECT timeBucket, deviceCount
@@ -23,4 +27,14 @@ export async function getTimeBuckets(bucketLimit: number = 12): Promise<TimeBuck
 
     const [rows] = await pool.query<TimeBucketRow[]>(sql, values);
     return rows;
+}
+
+export async function getTotalUniqueDevices(): Promise<number> {
+    const sql = `
+        SELECT COUNT(DISTINCT address) AS uniqueDeviceCount
+        FROM observations;
+    `;
+
+    const [rows] = await pool.query<UniqueDeviceCountRow[]>(sql);
+    return rows[0].uniqueDeviceCount;
 }
