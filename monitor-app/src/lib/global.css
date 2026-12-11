@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+:root {
+    --bg-1: oklch(0.99 0 0);
+    --bg-2: oklch(0.96 0 0);
+    --bg-3: oklch(0.95 0 0);
+
+    --text-strong: oklch(0.16 0 0);
+    --text-muted: oklch(0.62 0 0);
+
+    --font-family: 'Google Sans', sans-serif;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family);
+}
+
+body {
+    background-color: var(--bg-1);
+    color: var(--text-muted);
+}
