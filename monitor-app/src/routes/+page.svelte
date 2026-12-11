@@ -5,10 +5,10 @@
 
     let { data }: PageProps = $props();
 
-    const timeBuckets: string[] = $derived(data.timeBucketsRows.map((row) => timeToString(row.timeBucket)));
+    const timeBuckets: string[] = $derived(
+        data.timeBucketsRows.map((row) => timeToString(row.timeBucket))
+    );
     const deviceCounts: number[] = $derived(data.timeBucketsRows.map((row) => row.deviceCount));
-
-    console.log(data.timeBucketsRows[data.timeBucketsRows.length - 1])
 </script>
 
 <h1>BLE Activity Monitor</h1>
@@ -25,15 +25,21 @@
 <div class="headline-stats">
     <div class="card">
         <div class="label">
-
+            <h3 style="color: var(--text-muted)">Total unique devices</h3>
         </div>
         <div class="content">
-            
+            <h1>{data.totalUniqueDevices}</h1>
+        </div>
+    </div>
+    <div class="card">
+        <div class="label">
+            <h3 style="color: var(--text-muted)">Currently visible devices</h3>
+        </div>
+        <div class="content">
+            <h1>{deviceCounts[deviceCounts.length - 1]}</h1>
         </div>
     </div>
 </div>
-
-
 
 <style>
     h1 {
@@ -48,7 +54,16 @@
 
         display: flex;
         flex-direction: column;
-        gap: 1.25rem;
+        gap: 0.75rem;
         padding: 1rem 1.25rem;
+    }
+
+    .headline-stats {
+        display: flex;
+        gap: 1rem;
+
+        .card {
+            flex: 1;
+        }
     }
 </style>
