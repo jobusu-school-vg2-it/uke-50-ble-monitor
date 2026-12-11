@@ -8,10 +8,15 @@ interface TimeBucketRow extends RowDataPacket {
 
 export async function getTimeBuckets(bucketLimit: number = 12): Promise<TimeBucketRow[]> {
     const sql = `
-        SELECT time_of_observation AS timeBucket, COUNT(*) AS deviceCount
-        FROM observations
-        GROUP BY time_of_observation
-        LIMIT ?;
+        SELECT timeBucket, deviceCount
+        FROM (
+            SELECT time_of_observation AS timeBucket, COUNT(*) AS deviceCount
+            FROM observations
+            GROUP BY time_of_observation
+            ORDER BY time_of_observation DESC
+            LIMIT ?
+        ) AS recent_buckets
+        ORDER BY timeBucket ASC;
     `;
 
     const values = [bucketLimit];
