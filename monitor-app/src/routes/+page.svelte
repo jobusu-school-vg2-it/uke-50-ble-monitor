@@ -4,7 +4,13 @@
 
     let { data }: PageProps = $props();
 
-    const timeBuckets: string[] = $derived(data.rows.map(row => row.timeBucket.toString()));
+    const pad = (n: number) => n.toString().padStart(2, '0');
+
+    function dateToString(date: Date): string {
+        return `${pad(date.getDay())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`
+    }
+
+    const timeBuckets: string[] = $derived(data.rows.map(row => dateToString(row.timeBucket)));
     const deviceCounts: number[] = $derived(data.rows.map(row => row.deviceCount));
 </script>
 
