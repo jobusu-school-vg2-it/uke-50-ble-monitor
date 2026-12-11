@@ -2,12 +2,16 @@
 
 :root {
     --bg-1: oklch(0.99 0 0);
-    --bg-2: oklch(0.96 0 0);
+    --bg-2: oklch(0.97 0 0);
     --bg-3: oklch(0.95 0 0);
+
+    --border-1: oklch(0.96 0 0);
 
     --text-strong: oklch(0.16 0 0);
     --text: oklch(0.3 0 0);
     --text-muted: oklch(0.62 0 0);
+
+    --blue: oklch(0.6 0.185 260);
 
     --font-family: 'Google Sans', sans-serif;
 }
@@ -22,4 +26,14 @@
 body {
     background-color: var(--bg-1);
     color: var(--text);
+
+    width: 90dvw;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    margin: auto;
+    padding-top: 1rem;
 }
