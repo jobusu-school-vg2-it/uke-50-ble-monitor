@@ -13,12 +13,11 @@
 
     Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
-    interface Props {
+    let { labels, data, label = 'Dataset' }: {
         labels: string[];
         data: number[];
-        label: string;
-    }
-    let { labels, data, label = 'Dataset' }: Props = $props();
+        label?: string;
+    } = $props();
 
     let canvas: HTMLCanvasElement;
     let chart: Chart<'bar'> | undefined;
@@ -40,6 +39,13 @@
         chart = new Chart(canvas, config);
 
         return () => chart?.destroy();
+    });
+
+    $effect(() => {
+        if (!chart) return;
+        chart.data.labels = labels;
+        chart.data.datasets[0].data = data;
+        chart.update();
     });
 </script>
 
