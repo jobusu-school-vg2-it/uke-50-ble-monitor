@@ -2,7 +2,7 @@ import asyncio
 import time
 from ble_scanner import discover, add_observations_to_db
 
-INTERVAL_MINUTES = 10
+INTERVAL_MINUTES = 5
 INTERVAL_SECONDS = INTERVAL_MINUTES * 60
 
 async def main():
