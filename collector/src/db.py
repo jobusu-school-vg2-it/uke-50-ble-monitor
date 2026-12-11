@@ -7,8 +7,6 @@ from dotenv import load_dotenv
 from mysql.connector import Error
 from mysql.connector.cursor import MySQLCursorDict
  
-# Load .env from the same folder as this file, so it works no matter
-# which directory the calling script is run from.
 load_dotenv(Path(__file__).resolve().parent / ".env")
  
  
