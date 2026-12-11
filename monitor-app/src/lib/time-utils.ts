@@ -7,5 +7,10 @@ export function dateToString(date: Date): string {
 }
 
 export function timeToString(date: Date): string {
-    return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    return `${pad(hoursUtcToCet(date))}:${pad(date.getUTCMinutes())}`;
+}
+
+// TEMP
+export function hoursUtcToCet(date: Date): number {
+    return (date.getUTCHours() + 2) % 24;
 }
