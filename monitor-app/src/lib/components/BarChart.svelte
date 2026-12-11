@@ -10,6 +10,7 @@
         Legend,
         type ChartConfiguration
     } from 'chart.js';
+    import { cssVar } from '#lib/utils.ts';
 
     Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
@@ -27,7 +28,7 @@
             type: 'bar',
             data: {
                 labels,
-                datasets: [{ label, data, backgroundColor: 'var(--bg-2)' }]
+                datasets: [{ label, data, backgroundColor: cssVar('--blue') }]
             },
             options: {
                 responsive: true,
