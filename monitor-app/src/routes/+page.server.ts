@@ -4,8 +4,8 @@ import { getTimeBuckets } from '#lib/server/observations.service.ts';
 
 export const load: PageServerLoad = async () => {
     try {
-        const timeBuckets = await getTimeBuckets();
-        return { timeBuckets };
+        const rows = await getTimeBuckets();
+        return { rows };
     } catch (cause) {
         console.error('Failed to fetch time buckets from the database', cause);
         error(500, 'Could not fetch time buckets. Please try again later.');
